@@ -190,7 +190,7 @@ if Framework == 'vorp' then
         for _, id in ipairs(GetPlayers()) do saveNeeds(tonumber(id)) end
     end)
 
-    -- job / cash for the HUD text info (only sent when something changes)
+    -- job / cash / gold for the HUD text info (only sent when something changes)
     local lastInfo = {}
     CreateThread(function()
         while true do
@@ -199,8 +199,8 @@ if Framework == 'vorp' then
                 local src = tonumber(id)
                 local character = vorpCharacter(src)
                 if character then
-                    local info = { job = character.jobLabel or character.job or '', grade = '', money = character.money or 0 }
-                    local key = ('%s|%s'):format(info.job, info.money)
+                    local info = { job = character.jobLabel or character.job or '', grade = '', money = character.money or 0, gold = character.gold or 0 }
+                    local key = ('%s|%s|%s'):format(info.job, info.money, info.gold)
                     if lastInfo[src] ~= key then
                         lastInfo[src] = key
                         TriggerClientEvent('fks-hud:client:info', src, info)

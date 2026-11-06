@@ -66,6 +66,7 @@ local function initNui()
         layout   = savedLayout,
         locale   = GetUiLocale(),
         logo     = logo,
+        icons    = ('nui://%s/img/icons/'):format(GetCurrentResourceName()),
         editor   = Config.Hud.editor,
         low      = Config.Hud.lowWarning,
         lowNeeds = Config.Hud.needsWarning or 10,
@@ -351,7 +352,7 @@ CreateThread(function()
 end)
 
 ---------------------------------------------------------------------------
--- Text info: job, ID, cash, day and time
+-- Text info: job, ID, cash, gold, day and time
 ---------------------------------------------------------------------------
 local function two(n) return ('%02d'):format(n) end
 
@@ -381,7 +382,7 @@ local function jobText(info)
     return label
 end
 
-local lastMoney
+local lastMoney, lastGold
 
 local lastInfo
 CreateThread(function()
@@ -395,10 +396,15 @@ CreateThread(function()
                 send('moneyTip', { amount = fw.money - lastMoney, currency = Config.Info.currency })
             end
             lastMoney = fw.money
+            if Framework == 'vorp' and Config.Info.goldTips and lastGold and fw.gold ~= lastGold then
+                send('moneyTip', { id = 'gold', amount = fw.gold - lastGold })
+            end
+            lastGold = fw.gold
             local info = {
                 clock    = clockText(),
                 job      = jobText(fw),
                 money    = fw.money or 0,
+                gold     = fw.gold or 0,
                 playerId = GetPlayerServerId(PlayerId()),
                 currency = Config.Info.currency,
             }
@@ -411,12 +417,20 @@ CreateThread(function()
     end
 end)
 
--- "+$5" / "-$5" when cash changes (event sent by rsg-core; on VORP see the loop above)
+-- "+$5" / "-$5" when cash or gold changes (event sent by rsg-core; on VORP see the loop above)
 RegisterNetEvent('hud:client:OnMoneyChange', function(moneyType, amount, isMinus)
-    if not Config.Info.enabled or not Config.Info.moneyTips or moneyType ~= 'cash' then return end
+    if not Config.Info.enabled then return end
+    local isGold = moneyType == 'gold'
+    if isGold and not Config.Info.goldTips then return end
+    if not isGold and (moneyType ~= 'cash' or not Config.Info.moneyTips) then return end
     amount = tonumber(amount) or 0
     if amount == 0 then return end
-    send('moneyTip', { amount = (isMinus == true or isMinus == 'remove') and -amount or amount, currency = Config.Info.currency })
+    amount = (isMinus == true or isMinus == 'remove') and -amount or amount
+    if isGold then
+        send('moneyTip', { id = 'gold', amount = amount })
+    else
+        send('moneyTip', { amount = amount, currency = Config.Info.currency })
+    end
 end)
 
 ---------------------------------------------------------------------------

@@ -10,7 +10,7 @@ HUD, metabolism and consumables for **RedM** - works with **RSG** and **VORP** (
 - Stress from shooting, melee and fast riding, with camera shake
 - Consumable items with native RDR2 animations (eat, drink, coffee, stew, tonic, bandage)
 - Smoke mode for cigarettes, cigars and pipes (Smoke / Change stance / Drop prompts)
-- Text info: day and time, job, cash and player ID
+- Text info: day and time, job, cash, gold and player ID
 - `/hudsettings` editor: drag elements, size, colors, ring thickness, segments, shape (circle / square / hexagon), server logo
 - Player settings saved in the database (per account)
 - Notifications for hunger, thirst, stress, exhaustion and horse
@@ -179,6 +179,7 @@ files and `img/logo.png` (check the changelog for new config options).
 ## Credits
 
 - Interface: the HUD and `/hudsettings` are drawn by [fks-core](https://github.com/Fonkas/fks-core) (fonts and their licenses live there)
+- HUD font: [Rokkitt](https://fonts.google.com/specimen/Rokkitt) by Vernon Adams, SIL Open Font License 1.1 (embedded in `ui/hud.css`, license in [`ui/fonts/LICENSE-Rokkitt.txt`](ui/fonts/LICENSE-Rokkitt.txt))
 - Native animation, interaction and object lists: [femga/rdr3_discoveries](https://github.com/femga/rdr3_discoveries)
 
 ---

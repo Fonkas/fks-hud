@@ -54,7 +54,7 @@ function Bridge.GetSavedNeeds()
 end
 
 ---------------------------------------------------------------------------
--- Text info (job, grade, cash)
+-- Text info (job, grade, cash, gold)
 ---------------------------------------------------------------------------
 local vorpInfo = {}
 RegisterNetEvent('fks-hud:client:info', function(info)
@@ -69,6 +69,7 @@ function Bridge.GetInfo()
             job   = job.label or job.name or '',
             grade = job.grade and job.grade.name or '',
             money = (pd.money and pd.money.cash) or 0,
+            gold  = (pd.money and pd.money.gold) or 0, -- only if your rsg-core has a 'gold' money type
         }
     end
     if Framework == 'vorp' then
@@ -77,9 +78,10 @@ function Bridge.GetInfo()
             job   = vorpInfo.job   or ch.JobLabel or ch.Job or '',
             grade = vorpInfo.grade or '',
             money = vorpInfo.money or ch.Money or 0,
+            gold  = vorpInfo.gold  or ch.Gold  or 0,
         }
     end
-    return { job = '', grade = '', money = 0 }
+    return { job = '', grade = '', money = 0, gold = 0 }
 end
 
 ---------------------------------------------------------------------------

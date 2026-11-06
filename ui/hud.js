@@ -7,22 +7,19 @@
    ===================================================================== */
 FKS.extension(document.currentScript.dataset.owner, (() => {
     const CORES = ['health', 'stamina', 'hunger', 'thirst', 'temperature', 'stress', 'horseHealth', 'horseStamina'];
-    const INFO = ['clock', 'job', 'money', 'playerId']; // text info
-    const INFO_ICONS = {
-        clock:    '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.4V12l3.2 2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-        job:      '<svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M9 3.5h6a1.5 1.5 0 0 1 1.5 1.5v2H20a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 7h3.5V5A1.5 1.5 0 0 1 9 3.5zm.5 3.5h5V5.5h-5z"/></svg>',
-        money:    '<svg viewBox="0 0 24 24"><path d="M16.2 7.6c-.6-1.4-2.1-2.3-4.2-2.3-2.4 0-4 1.2-4 3 0 4.1 8.1 2.4 8.1 6.3 0 1.8-1.7 3.1-4.2 3.1-2.2 0-3.8-.9-4.4-2.5M12 2.8v18.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>',
-        playerId: '<svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3.5 5h17A1.5 1.5 0 0 1 22 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 17.5v-11A1.5 1.5 0 0 1 3.5 5zM8 8.3a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2zM4.8 16.2c.4-1.8 1.7-2.7 3.2-2.7s2.8.9 3.2 2.7zM13.5 9.2h6v1.6h-6zm0 3.2h4.6V14h-4.6z"/></svg>',
-    };
+    const INFO = ['clock', 'job', 'money', 'playerId', 'gold']; // text info
+    // icons: img/icons/<name>.png, drawn as a mask so the icon colour stays editable
+    const INFO_ICONS = { clock: 'clock', job: 'job', money: 'money', playerId: 'id', gold: 'gold' };
     const ICONS = {
-        health:  '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.6l-1.2-1.1C5.9 15.1 3 12.4 3 8.9 3 6.1 5.2 4 7.9 4c1.6 0 3.1.7 4.1 1.9C13 4.7 14.5 4 16.1 4 18.8 4 21 6.1 21 8.9c0 3.5-2.9 6.2-7.8 10.6L12 20.6z"/></svg>',
-        stamina: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.4 2.2 5.2 13.4h5.6l-1.4 8.4 9.4-12h-5.9l.5-7.6z"/></svg>',
-        hunger:  '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M14.5 3a6.5 6.5 0 0 0-6 9l-3.6 3.6a2 2 0 1 0-1.3 2.8 2 2 0 1 0 2.8-1.3L10 13.5A6.5 6.5 0 1 0 14.5 3z"/></svg>',
-        thirst:  '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.8s-6.5 7.3-6.5 11.9a6.5 6.5 0 0 0 13 0C18.5 10.1 12 2.8 12 2.8z"/></svg>',
-        temperature: '<svg viewBox="0 0 24 24"><path d="M10 4.6a2 2 0 0 1 4 0v9.6a4 4 0 1 1-4 0z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="17.2" r="2.1" fill="currentColor"/><path d="M12 15.3V8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
-        horseHealth:  '<svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 20.6l-1.2-1.1C5.9 15.1 3 12.4 3 8.9 3 6.1 5.2 4 7.9 4c1.6 0 3.1.7 4.1 1.9C13 4.7 14.5 4 16.1 4 18.8 4 21 6.1 21 8.9c0 3.5-2.9 6.2-7.8 10.6L12 20.6zM7.03 7.84L9.34 7.840L9.34 8.56L8.98 8.56L9.19 10.14C10.49 11.44 13.08 11.44 14.52 9.86C14.95 9.28 15.38 8.42 15.67 7.55C16.25 7.70 16.82 8.13 16.68 8.85C16.54 10.14 16.25 11.01 15.82 11.58L16.39 11.58C16.90 11.58 16.97 12.02 16.97 12.45L16.97 13.02C16.97 13.46 16.68 13.74 16.25 13.74L13.94 13.74L13.80 14.90L14.23 14.90L14.23 16.05L11.64 16.05L11.64 14.90L12.07 14.90L11.93 13.74L8.18 13.74C7.75 13.74 7.46 13.46 7.46 13.02L7.46 12.30C7.46 11.87 7.75 11.58 8.18 11.58L8.47 11.58L8.62 10.00L8.04 8.56L7.03 8.56Z"/></svg>',
-        horseStamina: '<svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M16 1 3.5 14h6.7L8 23 20.5 9.2h-6.9L16 1zM8.59 9.71L10.12 9.71L10.12 10.19L9.88 10.19L10.03 11.25C10.89 12.11 12.62 12.11 13.58 11.05C13.87 10.67 14.16 10.09 14.35 9.52C14.73 9.61 15.12 9.90 15.02 10.38C14.92 11.25 14.73 11.82 14.44 12.21L14.83 12.21C15.16 12.21 15.21 12.49 15.21 12.78L15.21 13.17C15.21 13.45 15.02 13.65 14.73 13.65L13.20 13.65L13.10 14.41L13.39 14.41L13.39 15.18L11.66 15.18L11.66 14.41L11.95 14.41L11.85 13.65L9.36 13.65C9.07 13.65 8.88 13.45 8.88 13.17L8.88 12.69C8.88 12.40 9.07 12.21 9.36 12.21L9.55 12.21L9.64 11.15L9.26 10.19L8.59 10.19Z"/></svg>',
-        stress:  '<svg viewBox="0 0 24 24"><path d="M2 12.5h4.2l2.1-5 3.4 11 3-14 2.3 8H22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        health: 'health', stamina: 'stamina', hunger: 'hunger_1', thirst: 'thirst_1',
+        temperature: 'temperature_normal', stress: 'stress_1', horseHealth: 'horse_health', horseStamina: 'horse_stamina',
+    };
+    // icons that change with the value (file name per state)
+    const STATE_ICONS = {
+        hunger: ['hunger_1', 'hunger_2', 'hunger_3', 'hunger_4', 'hunger_5'],
+        thirst: ['thirst_1', 'thirst_2', 'thirst_3', 'thirst_4', 'thirst_5'],
+        stress: ['stress_1', 'stress_2', 'stress_3', 'stress_4'],
+        temperature: ['temperature_freezing', 'temperature_cold', 'temperature_normal', 'temperature_hot', 'temperature_burning'],
     };
 
     const OUTER = 46;          // outer ring radius (fixed, the thickness grows inwards)
@@ -45,6 +42,18 @@ FKS.extension(document.currentScript.dataset.owner, (() => {
     const clone = (o) => JSON.parse(JSON.stringify(o));
     const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
     const L = (k) => (cfg && cfg.locale && cfg.locale[k]) || k;
+
+    const iconUrl = (name) => `url("${cfg.icons}${name}.png")`;
+    const icon = (name) => `<i class="ico" style='--src:${iconUrl(name)}'></i>`;
+    function setIcon(el, name) {
+        if (el._icon === name) return;
+        el._icon = name;
+        for (const i of el.querySelectorAll('.ico')) i.style.setProperty('--src', iconUrl(name));
+    }
+    // every state image loaded up front: no blink the first time an icon changes
+    function preloadIcons() {
+        for (const id in STATE_ICONS) for (const name of STATE_ICONS[id]) new Image().src = `${cfg.icons}${name}.png`;
+    }
 
     function geometry(thickness) {
         const t = clamp(parseFloat(thickness) || DEFAULT_THICKNESS, 2, 16);
@@ -107,8 +116,8 @@ FKS.extension(document.currentScript.dataset.owner, (() => {
                 <path class="shine-c" fill="url(#fh-shine-${id})"/>
             </svg>
             <div class="icon">
-                <div class="icon-bg">${ICONS[id]}</div>
-                <div class="icon-fg">${ICONS[id]}</div>
+                <div class="icon-bg">${icon(ICONS[id])}</div>
+                <div class="icon-fg">${icon(ICONS[id])}</div>
             </div>
             <div class="value"></div>
             <div class="timer"></div>`;
@@ -142,7 +151,7 @@ FKS.extension(document.currentScript.dataset.owner, (() => {
         const el = document.createElement('div');
         el.className = 'fh-el info';
         el.dataset.id = id;
-        el.innerHTML = `<span class="info-icon">${INFO_ICONS[id]}</span><span class="info-text"></span>`;
+        el.innerHTML = `<span class="info-icon">${icon(INFO_ICONS[id])}</span><span class="info-text"></span>`;
         return el;
     }
 
@@ -151,10 +160,12 @@ FKS.extension(document.currentScript.dataset.owner, (() => {
         for (const k in els) delete els[k];
         for (const id of CORES) {
             els[id] = buildCore(id);
+            els[id]._icon = ICONS[id];
             D.hud.appendChild(els[id]);
         }
         if (cfg.infoEnabled) {
             for (const id of INFO) {
+                if (!cfg.defaults.elements[id]) continue; // e.g. gold with a config.lua from before 1.3.0
                 els[id] = buildInfo(id);
                 D.hud.appendChild(els[id]);
             }
@@ -302,6 +313,8 @@ FKS.extension(document.currentScript.dataset.owner, (() => {
 
         for (const id of ['hunger', 'thirst']) {
             const el = els[id];
+            // 100-80 full ... 19-0 empty (apple eaten, bottle drained)
+            setIcon(el, STATE_ICONS[id][clamp(4 - Math.floor((values[id] ?? 100) / 20), 0, 4)]);
             setRing(el, values[id]);
             setFill(el, 100);
             setValue(el, values[id]);
@@ -309,6 +322,7 @@ FKS.extension(document.currentScript.dataset.owner, (() => {
         }
 
         const st = els.stress;
+        setIcon(st, STATE_ICONS.stress[clamp(Math.floor((values.stress ?? 0) / 25), 0, 3)]);
         setRing(st, values.stress);
         setFill(st, 100);
         setValue(st, values.stress);
@@ -320,6 +334,7 @@ FKS.extension(document.currentScript.dataset.owner, (() => {
         setRing(t, pct);
         setFill(t, 100);
         setValue(t, `${temp.value}°${temp.unit || 'C'}`);
+        setIcon(t, `temperature_${['freezing', 'cold', 'hot', 'burning'].includes(temp.state) ? temp.state : 'normal'}`);
         t.classList.remove('t-freezing', 't-cold', 't-hot', 't-burning');
         if (temp.state && temp.state !== 'normal') t.classList.add(`t-${temp.state}`);
         t.classList.toggle('low', temp.state === 'freezing' || temp.state === 'burning');
@@ -328,7 +343,7 @@ FKS.extension(document.currentScript.dataset.owner, (() => {
     /* ============================================================ text info */
     function formatMoney(value, currency) {
         const n = Number(value) || 0;
-        return (currency || '$') + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return (currency ?? '$') + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
     function updateInfo(info) {
         const set = (id, text) => { if (els[id]) $('.info-text', els[id]).textContent = text; };
@@ -336,6 +351,7 @@ FKS.extension(document.currentScript.dataset.owner, (() => {
         set('job', info.job || '');
         set('money', formatMoney(info.money, info.currency));
         set('playerId', `ID ${info.playerId ?? ''}`);
+        set('gold', formatMoney(info.gold, ''));
     }
     function tipOn(el, text, good) {
         const tip = document.createElement('div');
@@ -344,10 +360,11 @@ FKS.extension(document.currentScript.dataset.owner, (() => {
         el.appendChild(tip);
         setTimeout(() => tip.remove(), 2300);
     }
-    function moneyTip(amount, currency) {
-        const el = els.money;
+    // id: 'money' (cash, with the currency) or 'gold' (no currency)
+    function moneyTip(id, amount, currency) {
+        const el = els[id];
         if (!el || el.classList.contains('hide') || !amount) return;
-        tipOn(el, (amount > 0 ? '+' : '-') + formatMoney(Math.abs(amount), currency), amount > 0);
+        tipOn(el, (amount > 0 ? '+' : '-') + formatMoney(Math.abs(amount), id === 'gold' ? '' : currency), amount > 0);
     }
     function showTips(deltas) {
         for (const id in deltas) {
@@ -613,6 +630,7 @@ FKS.extension(document.currentScript.dataset.owner, (() => {
         messages: {
             init(d) {
                 cfg = d;
+                preloadIcons();
                 savedLayout = mergeLayout(cfg.defaults, cfg.layout);
                 layout = clone(savedLayout);
                 if (D.panel) D.panel.remove();
@@ -627,7 +645,7 @@ FKS.extension(document.currentScript.dataset.owner, (() => {
             editor: (d) => { if (cfg && d.open) openEditor(); },
             consumed: (d) => { if (cfg) showTips(d.deltas || {}); },
             info: (d) => { if (cfg) updateInfo(d.data || {}); },
-            moneyTip: (d) => { if (cfg) moneyTip(d.amount, d.currency); },
+            moneyTip: (d) => { if (cfg) moneyTip(d.id || 'money', d.amount, d.currency); },
         },
     };
 })());

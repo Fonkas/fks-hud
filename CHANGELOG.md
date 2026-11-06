@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0
+- **New HUD icons**: hand-engraved 1899 style (`img/icons/`), still recoloured from `/hudsettings`.
+  - Icons that change with the value: the apple gets eaten as hunger drops, the bottle drains with thirst,
+    the thermometer follows the temperature state and the head cracks as stress grows.
+- **New HUD font** in the Red Dead style (Rokkitt, OFL): day and time, job, cash, gold, ID and the values under the rings.
+- **New gold info on the HUD** (`gold` element: move, resize, recolour or hide it in `/hudsettings`).
+  - VORP: the character's gold. RSG: the `gold` money type (only if your rsg-core has one).
+  - `+1.00` / `-1.00` pop-up when gold changes (`Config.Info.goldTips`).
+
 ## 1.2.2
 - Fix: the clock, job, money and ID hidden in `/hudsettings` showed up again after closing the editor.
 

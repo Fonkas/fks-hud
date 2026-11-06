@@ -122,6 +122,7 @@ Locales['de'] = {
         job           = 'Beruf',
         money         = 'Bargeld',
         playerId      = 'ID',
+        gold          = 'Gold',
         logo          = 'Logo',
     },
 }

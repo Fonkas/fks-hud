@@ -122,6 +122,7 @@ Locales['pt'] = {
         job           = 'Emprego',
         money         = 'Dinheiro',
         playerId      = 'ID',
+        gold          = 'Ouro',
         logo          = 'Logotipo',
     },
 }

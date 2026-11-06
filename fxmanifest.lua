@@ -6,7 +6,7 @@ lua54 'yes'
 name 'fks-hud'
 author 'Fonkas'
 description 'HUD + metabolism + consumables for RedM (RSG and VORP)'
-version '1.2.2'
+version '1.3.0'
 license 'GPL-3.0-or-later' -- see LICENSE
 -- fks-hud  Copyright (C) 2026 Fonkas
 
@@ -36,11 +36,12 @@ server_scripts {
 }
 
 -- the HUD and /hudsettings are drawn inside the fks-core NUI (2.1.0+, shared FKS UI): only its own
--- script, styles and logo live here
+-- script, styles, logo and icons live here
 files {
     'ui/hud.js',
     'ui/hud.css',
     'img/*',
+    'img/icons/*.png',
 }
 
 -- plus rsg-core or vorp_core (+ vorp_inventory), detected automatically (Config.Framework)

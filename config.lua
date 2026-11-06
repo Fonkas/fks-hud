@@ -113,11 +113,12 @@ Config.DefaultLayout = {
         job          = { visible = true, x = 82.0, y = 14.5, size = 20, color = '#ffffff', icon = '#ffffff' },
         money        = { visible = true, x = 82.0, y = 18.0, size = 20, color = '#ffffff', icon = '#ffffff' },
         playerId     = { visible = true, x = 82.0, y = 21.5, size = 20, color = '#ffffff', icon = '#ffffff' },
+        gold         = { visible = true, x = 82.0, y = 25.0, size = 20, color = '#ffffff', icon = '#e8c35a' },
     },
 }
 
 -- ------------------------------------------------
--- Text info (job, ID, cash, day and time)
+-- Text info (job, ID, cash, gold, day and time)
 -- ------------------------------------------------
 Config.Info = {
     enabled   = true,
@@ -127,6 +128,7 @@ Config.Info = {
     showGrade = true,  -- show the job grade (e.g. Sheriff - Deputy)
     currency  = '$',
     moneyTips = true,  -- show "+$5" / "-$5" when cash changes
+    goldTips  = true,  -- show "+1.00" / "-1.00" when gold changes
 }
 
 -- ------------------------------------------------
